@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elintsim"
+version = "0.1.0"
+description = "ELINTsim: source-traceable educational RF intercept and geolocation models"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["electronic-warfare", "elint", "sigint", "radio-frequency", "geolocation"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.scripts]
+elintsim = "elintsim.cli:main"
+
+[project.optional-dependencies]
+geo = ["rasterio>=1.4", "pyproj>=3.6"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["elintsim*"]
+
+[tool.setuptools.data-files]
+"share/elintsim/data" = [
+  "data/emitter_profiles.json",
+  "data/sensor_profiles.json",
+]
+"share/elintsim/examples" = ["examples/scenarios.json"]
+
+[project.urls]
+Homepage = "https://github.com/jmkorhonen/elintsim"
+Repository = "https://github.com/jmkorhonen/elintsim.git"
+Issues = "https://github.com/jmkorhonen/elintsim/issues"

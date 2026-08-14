@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible calculator, dashboard, CLI, or data-loading problem.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping improve this educational model. Do not include sensitive operational data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include the scenario, sensor profile, edited assumptions, and map interaction if relevant.
+      placeholder: |
+        1. Select ...
+        2. Change ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and version, or Python and operating-system version.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional evidence
+      description: Paste non-sensitive logs or attach a screenshot. Remove precise real-world operational locations.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Safety check
+      options:
+        - label: I have not included credentials, personal location history, classified information, or non-public operational data.
+          required: true

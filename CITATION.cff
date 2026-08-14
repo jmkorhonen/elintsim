@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or catalogue, please cite it using this metadata."
+title: "ELINTsim"
+type: software
+version: 0.1.0
+authors:
+  - name: "ELINTsim contributors"
+abstract: >-
+  A source-traceable educational workbench for RF emitter link budgets,
+  probabilistic intercept modelling, terrain experiments, and idealized
+  AOA/TDOA geolocation geometry.
+license: MIT
+repository-code: "https://github.com/jmkorhonen/elintsim"
+url: "https://jmkorhonen.github.io/elintsim/"
+keywords:
+  - electronic warfare
+  - ELINT
+  - SIGINT
+  - radio frequency
+  - link budget
+  - geolocation

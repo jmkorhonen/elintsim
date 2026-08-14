@@ -1,0 +1,434 @@
+{
+  "schema_version": "0.1",
+  "scope": "Published civilian, dual-use and military emitter envelopes plus clearly marked modelling defaults",
+  "profiles": [
+    {
+      "id": "lte_nr_handset_fr1",
+      "label": "LTE / 5G NR FR1 handset",
+      "class": "cellular_user_equipment",
+      "published_envelope": {
+        "maximum_conducted_power_dbm": 23.0,
+        "power_class": 3,
+        "special_high_power_class_dbm": 26.0,
+        "frequency_note": "Select the deployed network's uplink band; this profile does not assume one universal carrier frequency."
+      },
+      "waveform": "Scheduled LTE SC-FDMA or NR CP-OFDM/DFT-s-OFDM uplink",
+      "modelling_notes": [
+        "23 dBm is a maximum conducted-power class, not normal radiated power.",
+        "Network power control, resource allocation, body loss and antenna orientation must be scenario variables.",
+        "Use the occupied uplink resource bandwidth, not automatically the full channel bandwidth."
+      ],
+      "sources": [
+        {
+          "title": "ETSI TS 136 101 - LTE UE radio transmission and reception",
+          "url": "https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/16.16.00_60/ts_136101v161600p.pdf",
+          "supports": "LTE power class 3 maximum of 23 dBm"
+        },
+        {
+          "title": "ETSI TS 138 101-1 - NR FR1 UE radio transmission and reception",
+          "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/15.23.00_60/ts_13810101v152300p.pdf",
+          "supports": "NR default class 3 maximum of 23 dBm and selected class 2 limits"
+        }
+      ],
+      "confidence": "high_for_maximum; low_for_any_generic_typical_power"
+    },
+    {
+      "id": "starlink_hp_fixed_ut",
+      "label": "Starlink high-performance fixed user terminal",
+      "class": "satellite_user_terminal",
+      "published_envelope": {
+        "uplink_mhz": [14000.0, 14500.0],
+        "maximum_eirp_dbw": 38.2,
+        "maximum_eirp_dbm": 68.2,
+        "maximum_emission_bandwidth_hz": 60000000,
+        "antenna_diameter_m": 0.42,
+        "field_of_view_deg": 110
+      },
+      "waveform": "Digital data, BPSK through 64-QAM in the cited filing",
+      "modelling_notes": [
+        "The cited 38.2 dBW value belongs to the filed HP-UT, not every Starlink terminal generation.",
+        "The maximum EIRP is in the satellite-pointing beam; a terrestrial sensor normally observes sidelobes or backlobes.",
+        "Represent off-axis pattern loss and satellite look angle explicitly."
+      ],
+      "sources": [
+        {
+          "title": "FCC Satellite Radio Applications Accepted for Filing, SES-02449",
+          "url": "https://docs.fcc.gov/public/attachments/DOC-381420A1.pdf",
+          "supports": "HP-UT dimensions, uplink band, 60 MHz emission and 38.2 dBW maximum EIRP"
+        },
+        {
+          "title": "Starlink specifications",
+          "url": "https://www.starlink.com/gb/specifications",
+          "supports": "Electronically steered phased array and 110 degree field of view"
+        }
+      ],
+      "confidence": "high_for_filed_hp_ut_envelope; low_for_off_axis_pattern"
+    },
+    {
+      "id": "pmr446_handset",
+      "label": "European PMR446 handheld radio",
+      "class": "push_to_talk_radio",
+      "published_envelope": {
+        "frequency_mhz": [446.0, 446.2],
+        "maximum_erp_dbm": 26.99,
+        "maximum_equivalent_eirp_dbm": 29.14,
+        "analogue_channel_spacing_hz": 12500,
+        "digital_channel_spacing_hz": [6250, 12500],
+        "antenna": "integral"
+      },
+      "waveform": "Analogue FM or narrowband digital voice/data",
+      "modelling_notes": [
+        "Transmit duty is 100 percent while push-to-talk is held, but long-run conversational occupancy is scenario-dependent."
+      ],
+      "sources": [
+        {
+          "title": "CEPT ECC Decision (15)05",
+          "url": "https://docdb.cept.org/document/448",
+          "supports": "446.0-446.2 MHz, 500 mW ERP, integral antenna and channel arrangements"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "dji_mini4pro_o4_ce",
+      "label": "DJI Mini 4 Pro O4 aircraft/controller link, CE region",
+      "class": "consumer_uas_command_and_video",
+      "published_envelope": {
+        "bands": [
+          {"frequency_mhz": [2400.0, 2483.5], "maximum_eirp_dbm": 20.0},
+          {"frequency_mhz": [5170.0, 5250.0], "maximum_eirp_dbm": 23.0},
+          {"frequency_mhz": [5725.0, 5850.0], "maximum_eirp_dbm": 14.0}
+        ],
+        "antenna_configuration": "four antennas, 2T4R"
+      },
+      "waveform": "DJI O4 bidirectional digital video and control link",
+      "modelling_notes": [
+        "Aircraft and controller are separate transmitters and should be separate scenario objects.",
+        "Aircraft video traffic may have greater occupancy and better line of sight than controller traffic.",
+        "Channel width and time occupancy are not specified on the cited public product page."
+      ],
+      "sources": [
+        {
+          "title": "DJI Mini 4 Pro specifications",
+          "url": "https://www.dji.com/mini-4-pro/specs",
+          "supports": "Operating bands, regional maximum EIRP and antenna configuration"
+        }
+      ],
+      "confidence": "high_for_regional_eirp_limits; medium_to_low_for_waveform_activity"
+    },
+    {
+      "id": "wifi_24_eu",
+      "label": "European 2.4 GHz Wi-Fi / wideband data device",
+      "class": "wireless_lan",
+      "published_envelope": {
+        "frequency_mhz": [2400.0, 2483.5],
+        "maximum_eirp_dbm": 20.0
+      },
+      "waveform": "IEEE 802.11 family OFDM or legacy DSSS",
+      "modelling_notes": [
+        "Actual power, channel width and airtime depend strongly on device role, traffic and contention."
+      ],
+      "sources": [
+        {
+          "title": "EU spectrum harmonisation conditions for short-range devices",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32011D0829",
+          "supports": "2400-2483.5 MHz wideband data maximum of 100 mW EIRP"
+        }
+      ],
+      "confidence": "high_for_regulatory_ceiling"
+    },
+    {
+      "id": "bluetooth_le",
+      "label": "Bluetooth Low Energy device",
+      "class": "personal_area_network",
+      "published_envelope": {
+        "frequency_mhz": [2400.0, 2483.5],
+        "permitted_radiative_power_dbm": [-20.0, 20.0],
+        "power_classes_dbm": {"1": [10.0, 20.0], "1.5": [4.0, 10.0], "2": [0.0, 4.0], "3": [-20.0, 0.0]}
+      },
+      "waveform": "Frequency-hopping GFSK",
+      "modelling_notes": [
+        "The 20 dBm ceiling is not a suitable typical value for phones and wearables.",
+        "Advertising interval and connection event timing dominate probability of intercept."
+      ],
+      "sources": [
+        {
+          "title": "Bluetooth Core Specification, LE radio physical layer",
+          "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v6.3/out/en/low-energy-controller/radio-physical-layer-specification.html",
+          "supports": "LE radiative transmit-power range and power classes"
+        }
+      ],
+      "confidence": "high_for_standard_envelope"
+    },
+    {
+      "id": "srd_868_eu",
+      "label": "European 868 MHz low-power SRD / LoRa-like device",
+      "class": "iot_short_range_device",
+      "published_envelope": {
+        "frequency_mhz": [863.0, 870.0],
+        "common_maximum_erp_dbm": 13.98,
+        "common_equivalent_eirp_dbm": 16.13,
+        "common_duty_cycle_limits": [0.001, 0.01]
+      },
+      "waveform": "Device-dependent narrowband or spread-spectrum packet data",
+      "modelling_notes": [
+        "Exact power and access requirement must be selected by sub-band.",
+        "A LoRa-like scenario also needs spreading factor, bandwidth and packet airtime."
+      ],
+      "sources": [
+        {
+          "title": "ETSI EN 300 220-2 V3.3.1",
+          "url": "https://www.etsi.org/deliver/etsi_en/300200_300299/30022002/03.03.01_60/en_30022002v030301p.pdf",
+          "supports": "Representative 863-870 MHz 25 mW ERP limits and access conditions"
+        },
+        {
+          "title": "CEPT ERC Recommendation 70-03",
+          "url": "https://docdb.cept.org/document/845",
+          "supports": "Current European SRD sub-band conditions"
+        }
+      ],
+      "confidence": "high_when_sub_band_is_selected"
+    },
+    {
+      "id": "ais_class_a",
+      "label": "AIS Class A shipborne transmitter",
+      "class": "maritime_safety_broadcast",
+      "published_envelope": {
+        "frequencies_mhz": [161.975, 162.025],
+        "nominal_power_w": 12.5,
+        "nominal_power_dbm": 40.97,
+        "channel_bandwidth_hz": 25000,
+        "slot_duration_s": 0.026667,
+        "underway_report_interval_s": [2.0, 10.0],
+        "anchored_report_interval_s": 180.0
+      },
+      "waveform": "9600 bit/s GMSK TDMA",
+      "modelling_notes": [
+        "Use the vessel's navigational state to choose repetition interval."
+      ],
+      "sources": [
+        {
+          "title": "ITU-R M.1371-6",
+          "url": "https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1371-6-202602-I!!PDF-E.pdf",
+          "supports": "AIS frequencies and TDMA technical characteristics"
+        },
+        {
+          "title": "USCG AIS Class A position reports",
+          "url": "https://navcen.uscg.gov/ais-class-a-reports",
+          "supports": "12.5 W power and operational reporting intervals"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "adsb_1090es_class_i",
+      "label": "1090 MHz Mode S / ADS-B Class I aircraft transponder",
+      "class": "aviation_surveillance_broadcast",
+      "published_envelope": {
+        "frequency_mhz": 1090.0,
+        "peak_conducted_power_dbm": [51.0, 57.0],
+        "extended_squitter_duration_s": 0.00012,
+        "typical_adsb_squitters_per_s": [4.0, 5.0]
+      },
+      "waveform": "Mode S pulse-position modulation, 112-bit extended squitter",
+      "modelling_notes": [
+        "Peak pulse power must not be averaged over time before calculating instantaneous detectability.",
+        "Other transponder replies can increase total 1090 MHz activity beyond ADS-B squitters alone."
+      ],
+      "sources": [
+        {
+          "title": "ICAO Introduction to Mode S",
+          "url": "https://www.icao.int/sites/default/files/APAC/Meetings/2022/2022%20Mode%20S%20DAPs%20WG5/2022%20APAC%20Mode%20S%20Workshop/5-Presentations/Introduction-to-Mode-S-Radar-System-Presented-Version.pdf",
+          "supports": "Class I peak RF output of 125 to 500 W"
+        },
+        {
+          "title": "FAA ADS-B Aviation Rulemaking Committee report",
+          "url": "https://www.faa.gov/sites/faa.gov/files/air_traffic/technology/adsb/quicklinks/arcReport2008.pdf",
+          "supports": "112-bit extended squitter and typical four to five squitters per second"
+        }
+      ],
+      "confidence": "high_for_pulse_envelope"
+    },
+    {
+      "id": "ru_r168_5ute2",
+      "label": "Russia R-168-5UTE-2 VHF vehicle radio",
+      "class": "military_tactical_vhf_radio",
+      "published_envelope": {
+        "frequency_mhz": [30.0, 107.975],
+        "output_power_w": [0.25, 2.0, 8.0],
+        "channel_step_hz": 25000,
+        "frequency_hopping_rate_hz": 100
+      },
+      "waveform": "Fixed-frequency or frequency-hopping tactical voice/data",
+      "modelling_notes": [
+        "Output power is published conducted power; the scenario adds an assumed 2 dBi installed-antenna gain.",
+        "Occupied bandwidth and conversational activity are explicit scenario assumptions."
+      ],
+      "sources": [{
+        "title": "Rosoboronexport R-168-5UTE-2 product page",
+        "url": "https://roe.ru/production/land-forces/military-communications-equipment-and-automated-control-systems/command-and-staff-and-communication-equipment-vehicles/r-168-5ute-2/",
+        "supports": "30-107.975 MHz band, selectable 0.25/2/8 W power, 25 kHz grid and 100 hops/s"
+      }],
+      "confidence": "high_for_transmitter_envelope; medium_to_low_for_activity_and_antenna"
+    },
+    {
+      "id": "ru_r187_p1e_azart",
+      "label": "Russia R-187-P1E Azart handheld radio",
+      "class": "military_tactical_handheld_radio",
+      "published_envelope": {
+        "frequency_mhz": [30.0, 520.0],
+        "output_power_w": [1.0, 4.0],
+        "maximum_frequency_hopping_rate_hz": 20000,
+        "maximum_data_rate_kbps": 256
+      },
+      "waveform": "Frequency-hopping digital tactical network",
+      "modelling_notes": [
+        "The public page gives power settings but not occupied bandwidth or hop-set occupancy.",
+        "The scenario's center frequency, bandwidth, antenna gain and activity are illustrative assumptions."
+      ],
+      "sources": [{
+        "title": "Rosoboronexport R-187-P1E product page",
+        "url": "https://roe.ru/en/production/land-forces/military-communications-equipment-and-automated-control-systems/command-and-staff-and-communication-equipment-vehicles/radios/r-187-p1e-hand-held-radio/",
+        "supports": "30-520 MHz range, 1/4 W power and tactical digital-network role"
+      }],
+      "confidence": "high_for_transmitter_envelope; low_for_channelized_intercept_model"
+    },
+    {
+      "id": "ru_prima_dmv",
+      "label": "Russia PRIMA-DMV VHF/UHF vehicle or airborne radio",
+      "class": "military_multiband_radio",
+      "published_envelope": {
+        "frequency_mhz": [30.0, 400.0],
+        "maximum_output_power_w": 75.0,
+        "maximum_data_rate_kbps": 16
+      },
+      "waveform": "Fixed or frequency-hopping telephone/telecode radio",
+      "modelling_notes": [
+        "The scenario adds assumed installed-antenna gain and narrowband channel width.",
+        "Airborne installation would materially change height, horizon and antenna pattern."
+      ],
+      "sources": [{
+        "title": "Rosoboronexport PRIMA-DMV brochure",
+        "url": "https://roe.ru/pdfs/pdf_6641.pdf",
+        "supports": "30-400 MHz band, up-to-75 W transmitter and vehicle/aircraft installation roles"
+      }],
+      "confidence": "high_for_transmitter_envelope; medium_to_low_for_installation"
+    },
+    {
+      "id": "ru_r419mts_relay",
+      "label": "Russia R-419MTs digital radio-relay terminal",
+      "class": "military_radio_relay",
+      "published_envelope": {
+        "frequency_mhz": [390.0, 645.0],
+        "minimum_transmitter_power_w": 28.0,
+        "frequency_grid_hz": 100000,
+        "stated_link_range_km": 45
+      },
+      "waveform": "Directional digital radio-relay link",
+      "modelling_notes": [
+        "The manufacturer does not publish antenna gain or occupied bandwidth on the cited page.",
+        "The scenario uses an assumed 20 dBi main-beam gain and 30 dB off-axis pattern loss; both should be varied."
+      ],
+      "sources": [{
+        "title": "Rosoboronexport R-419MTs product page",
+        "url": "https://roe.ru/en/production/land-forces/military-communications-equipment-and-automated-control-systems/radio-relay-and-troposcatter-communication-means/R-419mts/",
+        "supports": "390-645 MHz band, at-least-28 W transmitter and up-to-45 km link range"
+      }],
+      "confidence": "high_for_conducted_power_and_band; low_for_off_axis_eirp"
+    },
+    {
+      "id": "ru_r176_1am",
+      "label": "Russia R-176-1AM command-post radio (VHF mode)",
+      "class": "military_command_post_radio",
+      "published_envelope": {
+        "frequency_ranges_mhz": [[1.5, 30.0], [30.0, 108.0], [1500.0, 1750.0]],
+        "mobile_output_power_w": {"hf_vhf": 500.0, "uhf": 1.0},
+        "stationary_output_power_w": {"hf_vhf": 1000.0, "uhf": 1.0}
+      },
+      "waveform": "HF/VHF/UHF software-defined command radio",
+      "modelling_notes": [
+        "This model selects the VHF stationary mode and an assumed 4 dBi installed antenna.",
+        "HF skywave propagation is outside the dashboard's free-space/line-of-sight model."
+      ],
+      "sources": [{
+        "title": "Rosoboronexport R-176-1AM product page",
+        "url": "https://www.roe.ru/en/production/land-forces/military-communications-equipment-and-automated-control-systems/command-and-staff-and-communication-equipment-vehicles/radios/r-176-1am/",
+        "supports": "Published HF/VHF/UHF bands and mobile/stationary transmitter powers"
+      }],
+      "confidence": "high_for_transmitter_envelope; medium_to_low_for_selected_installation"
+    },
+    {
+      "id": "ru_r330zh_zhitel",
+      "label": "Russia R-330Zh Zhitel jammer (GNSS channel model)",
+      "class": "military_electronic_attack_jammer",
+      "published_envelope": {
+        "surveillance_frequency_mhz": [100.0, 2000.0],
+        "jamming_frequencies_mhz": [1227.6, 1575.42],
+        "jamming_band_mhz": [1500.0, 1900.0],
+        "total_four_array_energy_potential_w": 6000.0,
+        "maximum_simultaneous_jamming_signals": 12,
+        "array_azimuth_beamwidth_deg": [90.0, 120.0]
+      },
+      "waveform": "Multi-signal wide-area electronic-attack transmission",
+      "modelling_notes": [
+        "The published 6000 W is a four-array total energy-potential figure, not a single-channel EIRP.",
+        "The scenario allocates one twelfth of that total to one channel and assumes 10 dBi array gain; this is a low-confidence illustrative conversion."
+      ],
+      "sources": [{
+        "title": "Rosoboronexport R-330Zh product page",
+        "url": "https://www.roe.ru/production/land-forces/reconnaissance-and-electronic-warfare-means/army-electronic-warfare-systems/r-330zh/",
+        "supports": "Surveillance/jamming bands, 6000 W four-array total, up to 12 signals and published beamwidth"
+      }],
+      "confidence": "high_for_published_system_envelope; low_for_per_channel_eirp"
+    },
+    {
+      "id": "ru_p18_2_prima_radar",
+      "label": "Russia P-18-2 Prima meter-band surveillance radar",
+      "class": "military_vhf_surveillance_radar",
+      "published_envelope": {
+        "frequency_band": "meter wave",
+        "azimuth_coverage_deg": [0.0, 360.0],
+        "published_detection_range_km_for_2_6_m2_target": {"at_3000_m": 130, "at_10000_m": 230, "at_20000_m": 320}
+      },
+      "modelled_defaults": {
+        "frequency_mhz": 150.0,
+        "active_eirp_dbm": 90.0,
+        "occupied_bandwidth_hz": 200000,
+        "beam_or_scan_pattern_loss_db": 10.0
+      },
+      "waveform": "Scanning pulsed meter-band surveillance radar",
+      "modelling_notes": [
+        "The cited product sheet does not publish exact frequency, transmitter power, pulse width or PRF.",
+        "All RF link-budget and activity values in the scenario are broad educational assumptions and must not be treated as P-18-2 specifications."
+      ],
+      "sources": [{
+        "title": "Rosoboronexport P-18-2 Prima product sheet",
+        "url": "https://roe.ru/pdfs/pdf_6374.pdf",
+        "supports": "Meter-band role, 360-degree coverage and target-detection range envelope"
+      }],
+      "confidence": "high_for_role_and_detection_envelope; low_for_rf_link_budget_defaults"
+    },
+    {
+      "id": "us_an_prc152a",
+      "label": "US AN/PRC-152A multiband handheld radio",
+      "class": "military_tactical_handheld_radio",
+      "published_envelope": {
+        "frequency_ranges_mhz": [[30.0, 520.0], [762.0, 870.0]],
+        "los_output_power_w": [0.25, 5.0],
+        "satcom_burst_power_w": 10.0,
+        "channel_bandwidth_hz": [5000, 1200000]
+      },
+      "waveform": "Narrowband LOS, frequency-hopping, wideband networking or UHF SATCOM",
+      "modelling_notes": [
+        "The scenario selects a 5 W VHF narrowband LOS emission and assumes 2 dBi antenna gain.",
+        "Wideband and SATCOM modes require different bandwidth, activity and antenna assumptions."
+      ],
+      "sources": [{
+        "title": "L3Harris AN/PRC-152A datasheet",
+        "url": "https://www.l3harris.com/sites/default/files/2021-01/cs-tcom-falcon-iii-an-prc-152a-wideband-networking-handheld-radio-datasheet.pdf",
+        "supports": "Frequency coverage, channel bandwidths, 0.25-5 W LOS power and 10 W SATCOM burst"
+      }],
+      "confidence": "high_for_transmitter_envelope; medium_to_low_for_selected_activity"
+    }
+  ]
+}

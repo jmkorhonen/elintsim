@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELINTsim</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">PUBLIC-SOURCE RF MODELLING</p>
+      <h1>ELINTsim</h1>
+      <p class="lede">Compose emitters and sensors, then explore how RF assumptions and geometry shape probability of intercept.</p>
+    </div>
+    <div class="status"><span></span> Educational first-order model</div>
+  </header>
+
+  <main>
+    <section class="card controls-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MODEL BUILDER</p>
+          <h2>Emitter and sensor</h2>
+        </div>
+        <button id="reset" type="button">Reset</button>
+      </div>
+
+      <label class="wide">Starting scenario
+        <select id="scenario"></select>
+      </label>
+
+      <label class="wide">Emitter
+        <select id="emitterProfile"></select>
+      </label>
+
+      <label class="wide">Sensor model
+        <select id="sensorProfile"></select>
+      </label>
+
+      <div class="control-grid core-controls">
+        <label>Nearest sensor <span>km · from map</span><input id="distance" type="number" min="0.001" step="any" readonly></label>
+        <label>Emitter height <span>m AGL</span><input id="emitterHeight" type="number" min="0" step="any"></label>
+        <label>Sensor altitude <span>m AGL</span><input id="sensorHeight" type="number" min="0" step="any"></label>
+        <label>Cooperating sensors <span>count</span><input id="sensorCount" type="number" min="1" step="1"></label>
+        <label>Geolocation method
+          <select id="geoMethod">
+            <option value="hybrid">Hybrid AOA + TDOA</option>
+            <option value="aoa">Angle of arrival (AOA)</option>
+            <option value="tdoa">Time difference of arrival (TDOA)</option>
+            <option value="none">Detection only</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="sensorBandWarning" class="compatibility-note"></p>
+
+      <details class="advanced-settings">
+        <summary>Advanced emitter settings</summary>
+        <div class="control-grid details-grid">
+          <label>Frequency <span>MHz</span><input id="frequency" type="number" min="0.001" step="any"></label>
+          <label>Active EIRP <span>dBm</span><input id="eirp" type="number" step="any"></label>
+          <label>Pattern loss <span>dB</span><input id="patternLoss" type="number" min="0" step="any"></label>
+          <label>Occupied bandwidth <span>Hz</span><input id="signalBw" type="number" min="1" step="any"></label>
+        </div>
+        <h3>Activity model</h3>
+        <div id="activityDescription" class="activity"></div>
+      </details>
+
+      <details class="advanced-settings">
+        <summary>Advanced sensor settings</summary>
+        <div class="control-grid details-grid">
+          <label>Analysis bandwidth <span>Hz</span><input id="analysisBw" type="number" min="1" step="any"></label>
+          <label>Antenna gain <span>dBi</span><input id="sensorGain" type="number" step="any"></label>
+          <label>Noise figure <span>dB</span><input id="noiseFigure" type="number" min="0" step="any"></label>
+          <label>Cable loss <span>dB</span><input id="cableLoss" type="number" min="0" step="any"></label>
+          <label>Implementation loss <span>dB</span><input id="implementationLoss" type="number" min="0" step="any"></label>
+          <label>Required SNR <span>dB</span><input id="requiredSnr" type="number" step="any"></label>
+        </div>
+      </details>
+
+      <details class="advanced-settings">
+        <summary>Advanced propagation and observation</summary>
+        <div class="control-grid details-grid">
+          <label>Extra path loss <span>dB</span><input id="extraLoss" type="number" min="0" step="any"></label>
+          <label>Polarization loss <span>dB</span><input id="polarizationLoss" type="number" min="0" step="any"></label>
+          <label>Uncertainty sigma <span>dB</span><input id="uncertainty" type="number" min="0" step="any"></label>
+          <label>Dwell per look <span>s</span><input id="dwell" type="number" min="0.000001" step="any"></label>
+          <label>Independent looks <span>count</span><input id="looks" type="number" min="1" step="1"></label>
+        </div>
+      </details>
+
+      <details class="advanced-settings">
+        <summary>Advanced geolocation assumptions</summary>
+        <div class="control-grid details-grid">
+          <label>AOA 1σ error <span>degrees</span><input id="bearingSigma" type="number" min="0.01" step="any" value="2.5"></label>
+          <label>TDOA 1σ timing error <span>ns</span><input id="timingSigma" type="number" min="0.01" step="any" value="100"></label>
+          <label>Ellipse confidence
+            <select id="ellipseConfidence">
+              <option value="0.5">50%</option>
+              <option value="0.9" selected>90%</option>
+              <option value="0.95">95%</option>
+              <option value="0.99">99%</option>
+            </select>
+          </label>
+          <label>Arrangement radius <span>km</span><input id="networkRadius" type="number" min="0.05" step="any" value="5"></label>
+        </div>
+      </details>
+    </section>
+
+    <section class="results-column">
+      <div class="metric-grid">
+        <article class="metric primary">
+          <p>Probability of intercept</p>
+          <strong id="pd">—</strong>
+          <small>Map-derived sensor ranges</small>
+        </article>
+        <article class="metric">
+          <p>SNR margin</p>
+          <strong id="margin">—</strong>
+          <small id="marginNote">Best sensor, relative to threshold</small>
+        </article>
+        <article class="metric">
+          <p>Emission overlap</p>
+          <strong id="overlap">—</strong>
+          <small>Per sensor dwell</small>
+        </article>
+        <article class="metric">
+          <p>Received power</p>
+          <strong id="received">—</strong>
+          <small>Strongest sensor, captured bandwidth</small>
+        </article>
+      </div>
+
+      <article class="card chart-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SENSITIVITY</p>
+            <h2>Single-sensor detection vs. range</h2>
+          </div>
+          <div class="legend"><i></i> Model <b></b> Horizon</div>
+        </div>
+        <svg id="chart" viewBox="0 0 760 350" role="img" aria-label="Detection probability versus range chart"></svg>
+        <p id="horizonWarning" class="warning"></p>
+      </article>
+
+      <article class="card map-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">GEOGRAPHY</p>
+            <h2>Sensor coverage and emitter location</h2>
+          </div>
+          <div class="map-actions">
+            <label>Lat <input id="mapLat" type="number" step="0.0001"></label>
+            <label>Lon <input id="mapLon" type="number" step="0.0001"></label>
+          </div>
+        </div>
+        <div id="map" aria-label="Map of detection probability contours"></div>
+        <div id="contourLegend" class="contour-legend"></div>
+        <section class="network-panel" aria-labelledby="networkHeading">
+          <div class="network-heading">
+            <div>
+              <h3 id="networkHeading">Sensor network</h3>
+              <p id="geoStatus">Add at least two sensors for AOA or three for TDOA.</p>
+            </div>
+            <div class="network-actions">
+              <button id="arrangeSensors" type="button">Arrange around emitter</button>
+              <button id="fitNetwork" type="button">Fit network</button>
+              <button id="fitEllipse" type="button">Fit ellipse</button>
+            </div>
+          </div>
+          <div id="sensorPositionList" class="sensor-position-list"></div>
+        </section>
+        <div class="coverage-tools">
+          <button id="loadDemoCoverage" type="button">Load synthetic DEM example</button>
+          <label class="file-label">Load coverage GeoJSON<input id="coverageFile" type="file" accept=".geojson,.json,application/geo+json,application/json"></label>
+          <span id="coverageStatus">No terrain polygon loaded</span>
+        </div>
+        <p class="map-note">Each numbered node is evaluated at its geodesic map distance from the emitter; network probability combines those independent node results. Rings show idealized single-sensor free-space coverage. Drag sensor markers to change link budgets and geometry, or click elsewhere to move the emitter. The ellipse is an idealized local covariance result, not guaranteed operational accuracy.</p>
+      </article>
+
+      <article class="card terrain-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TERRAIN RAY</p>
+            <h2>Elevation profile and diffraction</h2>
+          </div>
+          <strong id="terrainLoss">No profile</strong>
+        </div>
+        <svg id="terrainChart" viewBox="0 0 760 260" role="img" aria-label="Terrain elevation profile"></svg>
+        <p id="terrainNote" class="map-note"></p>
+      </article>
+
+      <article class="card provenance-card">
+        <div class="provenance-pane">
+          <p class="eyebrow">PROVENANCE</p>
+          <h3>Emitter</h3>
+          <h2 id="profileName">—</h2>
+          <p id="confidence"></p>
+          <ul id="sources"></ul>
+        </div>
+        <div class="provenance-pane">
+          <p class="eyebrow">RECEIVER BASIS</p>
+          <h3>Sensor</h3>
+          <h2 id="sensorProfileName">Scenario-defined receiver</h2>
+          <p id="sensorConfidence"></p>
+          <ul id="sensorSources"></ul>
+          <p id="sensorNotes" class="source-note"></p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Public specifications and explicit assumptions; no profile represents a classified capability claim.
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>

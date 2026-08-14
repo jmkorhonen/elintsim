@@ -1,0 +1,432 @@
+{
+  "schema_version": "0.1",
+  "notes": [
+    "These are educational starting assumptions, not claims about typical real-world intercept ranges.",
+    "The model applies free-space loss plus explicitly supplied extra losses; it reports but does not impose the smooth-Earth horizon.",
+    "active_eirp_dbm is instantaneous radiated power during a transmission, never time-averaged power."
+  ],
+  "scenarios": [
+    {
+      "id": "pmr446_rural_ptt",
+      "label": "PMR446 handset, intermittent rural conversation",
+      "profile_id": "pmr446_handset",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 5.0,
+      "emitter": {
+        "frequency_mhz": 446.1,
+        "active_eirp_dbm": 29.14,
+        "occupied_bandwidth_hz": 12500,
+        "height_m": 1.5,
+        "activity": {"model": "poisson", "mean_burst_s": 3.0, "burst_rate_per_s": 0.05}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 12500,
+        "noise_figure_db": 6.0,
+        "antenna_gain_dbi": 2.0,
+        "height_m": 10.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 2.0,
+        "required_snr_db": 8.0
+      },
+      "propagation": {"extra_loss_db": 12.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 1.0, "independent_looks": 1},
+      "uncertainty_sigma_db": 7.0
+    },
+    {
+      "id": "cellular_handset_upload",
+      "label": "Power-controlled handset during an uplink transfer",
+      "profile_id": "lte_nr_handset_fr1",
+      "map_origin": {"latitude": 60.1921, "longitude": 24.9458},
+      "distance_km": 1.0,
+      "emitter": {
+        "frequency_mhz": 1747.5,
+        "active_eirp_dbm": 10.0,
+        "occupied_bandwidth_hz": 5000000,
+        "height_m": 1.2,
+        "activity": {"model": "occupancy", "duty_fraction": 0.2}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 5000000,
+        "noise_figure_db": 6.0,
+        "antenna_gain_dbi": 5.0,
+        "height_m": 15.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 3.0,
+        "required_snr_db": 5.0
+      },
+      "propagation": {"extra_loss_db": 18.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.02, "independent_looks": 10},
+      "uncertainty_sigma_db": 9.0
+    },
+    {
+      "id": "dji_aircraft_video_ce",
+      "label": "DJI aircraft video link in the 2.4 GHz CE band",
+      "profile_id": "dji_mini4pro_o4_ce",
+      "map_origin": {"latitude": 60.2490, "longitude": 24.8425},
+      "distance_km": 3.0,
+      "emitter": {
+        "frequency_mhz": 2442.0,
+        "active_eirp_dbm": 20.0,
+        "occupied_bandwidth_hz": 20000000,
+        "height_m": 100.0,
+        "activity": {"model": "occupancy", "duty_fraction": 0.7}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 20000000,
+        "noise_figure_db": 6.0,
+        "antenna_gain_dbi": 8.0,
+        "height_m": 10.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 3.0,
+        "required_snr_db": 5.0
+      },
+      "propagation": {"extra_loss_db": 5.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.02, "independent_looks": 4},
+      "uncertainty_sigma_db": 6.0
+    },
+    {
+      "id": "starlink_terrestrial_sidelobe",
+      "label": "Starlink HP terminal observed terrestrially through a sidelobe",
+      "profile_id": "starlink_hp_fixed_ut",
+      "map_origin": {"latitude": 60.2055, "longitude": 24.6559},
+      "distance_km": 10.0,
+      "emitter": {
+        "frequency_mhz": 14250.0,
+        "active_eirp_dbm": 68.2,
+        "directional_pattern_loss_db": 35.0,
+        "occupied_bandwidth_hz": 60000000,
+        "height_m": 2.0,
+        "activity": {"model": "occupancy", "duty_fraction": 0.05}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 60000000,
+        "noise_figure_db": 7.0,
+        "antenna_gain_dbi": 20.0,
+        "height_m": 20.0,
+        "cable_loss_db": 2.0,
+        "implementation_loss_db": 3.0,
+        "required_snr_db": 5.0
+      },
+      "propagation": {"extra_loss_db": 5.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.02, "independent_looks": 20},
+      "uncertainty_sigma_db": 10.0
+    },
+    {
+      "id": "ais_class_a_underway",
+      "label": "AIS Class A vessel reporting every five seconds",
+      "profile_id": "ais_class_a",
+      "map_origin": {"latitude": 60.1080, "longitude": 24.9300},
+      "distance_km": 20.0,
+      "emitter": {
+        "frequency_mhz": 161.975,
+        "active_eirp_dbm": 40.97,
+        "occupied_bandwidth_hz": 25000,
+        "height_m": 10.0,
+        "activity": {"model": "periodic", "burst_s": 0.026667, "interval_s": 5.0}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 25000,
+        "noise_figure_db": 5.0,
+        "antenna_gain_dbi": 2.0,
+        "height_m": 20.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 2.0,
+        "required_snr_db": 8.0
+      },
+      "propagation": {"extra_loss_db": 3.0, "polarization_loss_db": 1.0},
+      "observation": {"dwell_s": 1.0, "independent_looks": 5},
+      "uncertainty_sigma_db": 5.0
+    },
+    {
+      "id": "adsb_aircraft_1090es",
+      "label": "1090ES aircraft at long range",
+      "profile_id": "adsb_1090es_class_i",
+      "map_origin": {"latitude": 60.3172, "longitude": 24.9633},
+      "distance_km": 100.0,
+      "emitter": {
+        "frequency_mhz": 1090.0,
+        "active_eirp_dbm": 54.0,
+        "occupied_bandwidth_hz": 10000000,
+        "height_m": 10000.0,
+        "activity": {"model": "periodic", "burst_s": 0.00012, "interval_s": 0.22}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 10000000,
+        "noise_figure_db": 5.0,
+        "antenna_gain_dbi": 8.0,
+        "height_m": 20.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 3.0,
+        "required_snr_db": 8.0
+      },
+      "propagation": {"extra_loss_db": 3.0, "polarization_loss_db": 1.0},
+      "observation": {"dwell_s": 0.001, "independent_looks": 100},
+      "uncertainty_sigma_db": 5.0
+    },
+    {
+      "id": "pmr446_ridge_profile",
+      "label": "PMR446 across a terrain ridge",
+      "profile_id": "pmr446_handset",
+      "map_origin": {"latitude": 60.2360, "longitude": 24.8170},
+      "distance_km": 10.0,
+      "emitter": {
+        "frequency_mhz": 446.1,
+        "active_eirp_dbm": 29.14,
+        "occupied_bandwidth_hz": 12500,
+        "height_m": 1.5,
+        "activity": {"model": "always"}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 12500,
+        "noise_figure_db": 6.0,
+        "antenna_gain_dbi": 2.0,
+        "height_m": 10.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 2.0,
+        "required_snr_db": 8.0
+      },
+      "propagation": {
+        "extra_loss_db": 6.0,
+        "polarization_loss_db": 3.0,
+        "terrain_profile": [
+          {"distance_km": 0.0, "elevation_m": 24.0},
+          {"distance_km": 1.0, "elevation_m": 31.0},
+          {"distance_km": 2.0, "elevation_m": 42.0},
+          {"distance_km": 3.0, "elevation_m": 68.0},
+          {"distance_km": 4.0, "elevation_m": 104.0},
+          {"distance_km": 5.0, "elevation_m": 132.0},
+          {"distance_km": 6.0, "elevation_m": 111.0},
+          {"distance_km": 7.0, "elevation_m": 73.0},
+          {"distance_km": 8.0, "elevation_m": 47.0},
+          {"distance_km": 9.0, "elevation_m": 33.0},
+          {"distance_km": 10.0, "elevation_m": 27.0}
+        ]
+      },
+      "observation": {"dwell_s": 2.0, "independent_looks": 1},
+      "uncertainty_sigma_db": 7.0
+    },
+    {
+      "id": "wifi_24_busy_client",
+      "label": "2.4 GHz Wi-Fi client with active traffic",
+      "profile_id": "wifi_24_eu",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 1.0,
+      "emitter": {
+        "frequency_mhz": 2437.0,
+        "active_eirp_dbm": 17.0,
+        "occupied_bandwidth_hz": 20000000,
+        "height_m": 1.5,
+        "activity": {"model": "occupancy", "duty_fraction": 0.35}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 20000000,
+        "noise_figure_db": 7.0,
+        "antenna_gain_dbi": 5.0,
+        "height_m": 10.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 3.0,
+        "required_snr_db": 6.0
+      },
+      "propagation": {"extra_loss_db": 12.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.02, "independent_looks": 10},
+      "uncertainty_sigma_db": 8.0
+    },
+    {
+      "id": "bluetooth_le_advertiser",
+      "label": "Bluetooth LE advertiser",
+      "profile_id": "bluetooth_le",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 0.1,
+      "emitter": {
+        "frequency_mhz": 2440.0,
+        "active_eirp_dbm": 0.0,
+        "occupied_bandwidth_hz": 2000000,
+        "height_m": 1.2,
+        "activity": {"model": "occupancy", "duty_fraction": 0.01}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 2000000,
+        "noise_figure_db": 7.0,
+        "antenna_gain_dbi": 2.0,
+        "height_m": 2.0,
+        "cable_loss_db": 0.5,
+        "implementation_loss_db": 3.0,
+        "required_snr_db": 8.0
+      },
+      "propagation": {"extra_loss_db": 15.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.02, "independent_looks": 20},
+      "uncertainty_sigma_db": 9.0
+    },
+    {
+      "id": "srd_868_periodic_packet",
+      "label": "868 MHz low-power periodic sensor packet",
+      "profile_id": "srd_868_eu",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 2.0,
+      "emitter": {
+        "frequency_mhz": 868.1,
+        "active_eirp_dbm": 16.13,
+        "occupied_bandwidth_hz": 125000,
+        "height_m": 1.5,
+        "activity": {"model": "periodic", "burst_s": 0.2, "interval_s": 60.0}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 125000,
+        "noise_figure_db": 6.0,
+        "antenna_gain_dbi": 5.0,
+        "height_m": 10.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 3.0,
+        "required_snr_db": 6.0
+      },
+      "propagation": {"extra_loss_db": 12.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 1.0, "independent_looks": 10},
+      "uncertainty_sigma_db": 8.0
+    },
+    {
+      "id": "ru_r168_vhf_voice",
+      "label": "Russia R-168-5UTE-2, VHF tactical voice",
+      "profile_id": "ru_r168_5ute2",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 20.0,
+      "emitter": {
+        "frequency_mhz": 51.5, "active_eirp_dbm": 41.03, "occupied_bandwidth_hz": 25000,
+        "height_m": 2.5, "activity": {"model": "occupancy", "duty_fraction": 0.2}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 25000, "noise_figure_db": 6.0, "antenna_gain_dbi": 5.0,
+        "height_m": 20.0, "cable_loss_db": 1.0, "implementation_loss_db": 3.0, "required_snr_db": 8.0
+      },
+      "propagation": {"extra_loss_db": 10.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.2, "independent_looks": 5},
+      "uncertainty_sigma_db": 8.0
+    },
+    {
+      "id": "ru_r187_azart_fhss",
+      "label": "Russia R-187-P1E Azart, illustrative FHSS channel",
+      "profile_id": "ru_r187_p1e_azart",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 10.0,
+      "emitter": {
+        "frequency_mhz": 350.0, "active_eirp_dbm": 38.02, "occupied_bandwidth_hz": 1200000,
+        "height_m": 1.5, "activity": {"model": "occupancy", "duty_fraction": 0.2}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 1200000, "noise_figure_db": 6.0, "antenna_gain_dbi": 5.0,
+        "height_m": 20.0, "cable_loss_db": 1.0, "implementation_loss_db": 4.0, "required_snr_db": 8.0
+      },
+      "propagation": {"extra_loss_db": 12.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.05, "independent_looks": 20},
+      "uncertainty_sigma_db": 9.0
+    },
+    {
+      "id": "ru_prima_dmv_vehicle",
+      "label": "Russia PRIMA-DMV, vehicle VHF/UHF link",
+      "profile_id": "ru_prima_dmv",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 50.0,
+      "emitter": {
+        "frequency_mhz": 300.0, "active_eirp_dbm": 50.75, "occupied_bandwidth_hz": 25000,
+        "height_m": 3.0, "activity": {"model": "occupancy", "duty_fraction": 0.3}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 25000, "noise_figure_db": 6.0, "antenna_gain_dbi": 5.0,
+        "height_m": 30.0, "cable_loss_db": 1.0, "implementation_loss_db": 3.0, "required_snr_db": 8.0
+      },
+      "propagation": {"extra_loss_db": 10.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.2, "independent_looks": 5},
+      "uncertainty_sigma_db": 8.0
+    },
+    {
+      "id": "ru_r419mts_off_axis",
+      "label": "Russia R-419MTs relay, assumed off-axis observation",
+      "profile_id": "ru_r419mts_relay",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 40.0,
+      "emitter": {
+        "frequency_mhz": 500.0, "active_eirp_dbm": 64.47, "directional_pattern_loss_db": 30.0,
+        "occupied_bandwidth_hz": 2000000, "height_m": 15.0, "activity": {"model": "always"}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 2000000, "noise_figure_db": 6.0, "antenna_gain_dbi": 8.0,
+        "height_m": 30.0, "cable_loss_db": 1.0, "implementation_loss_db": 3.0, "required_snr_db": 6.0
+      },
+      "propagation": {"extra_loss_db": 8.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.1, "independent_looks": 3},
+      "uncertainty_sigma_db": 10.0
+    },
+    {
+      "id": "ru_r176_vhf_command_post",
+      "label": "Russia R-176-1AM, stationary VHF command link",
+      "profile_id": "ru_r176_1am",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 100.0,
+      "emitter": {
+        "frequency_mhz": 70.0, "active_eirp_dbm": 64.0, "occupied_bandwidth_hz": 25000,
+        "height_m": 15.0, "activity": {"model": "occupancy", "duty_fraction": 0.2}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 25000, "noise_figure_db": 6.0, "antenna_gain_dbi": 5.0,
+        "height_m": 40.0, "cable_loss_db": 1.0, "implementation_loss_db": 3.0, "required_snr_db": 8.0
+      },
+      "propagation": {"extra_loss_db": 10.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.2, "independent_looks": 5},
+      "uncertainty_sigma_db": 9.0
+    },
+    {
+      "id": "ru_r330zh_gnss_jammer",
+      "label": "Russia R-330Zh Zhitel, illustrative GNSS jamming channel",
+      "profile_id": "ru_r330zh_zhitel",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 50.0,
+      "emitter": {
+        "frequency_mhz": 1575.42, "active_eirp_dbm": 66.99, "occupied_bandwidth_hz": 10000000,
+        "height_m": 10.0, "activity": {"model": "always"}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 10000000, "noise_figure_db": 6.0, "antenna_gain_dbi": 8.0,
+        "height_m": 30.0, "cable_loss_db": 1.0, "implementation_loss_db": 3.0, "required_snr_db": 6.0
+      },
+      "propagation": {"extra_loss_db": 8.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.02, "independent_looks": 3},
+      "uncertainty_sigma_db": 10.0
+    },
+    {
+      "id": "ru_p18_2_radar_scan",
+      "label": "Russia P-18-2 Prima radar, low-confidence RF model",
+      "profile_id": "ru_p18_2_prima_radar",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 200.0,
+      "emitter": {
+        "frequency_mhz": 150.0, "active_eirp_dbm": 90.0, "directional_pattern_loss_db": 10.0,
+        "occupied_bandwidth_hz": 200000, "height_m": 20.0,
+        "activity": {"model": "periodic", "burst_s": 0.001, "interval_s": 0.02}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 200000, "noise_figure_db": 6.0, "antenna_gain_dbi": 8.0,
+        "height_m": 1000.0, "cable_loss_db": 1.0, "implementation_loss_db": 4.0, "required_snr_db": 10.0
+      },
+      "propagation": {"extra_loss_db": 8.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.01, "independent_looks": 10},
+      "uncertainty_sigma_db": 12.0
+    },
+    {
+      "id": "us_prc152a_vhf_voice",
+      "label": "US AN/PRC-152A, VHF narrowband LOS",
+      "profile_id": "us_an_prc152a",
+      "map_origin": {"latitude": 60.1699, "longitude": 24.9384},
+      "distance_km": 20.0,
+      "emitter": {
+        "frequency_mhz": 80.0, "active_eirp_dbm": 38.99, "occupied_bandwidth_hz": 25000,
+        "height_m": 1.5, "activity": {"model": "occupancy", "duty_fraction": 0.15}
+      },
+      "sensor": {
+        "analysis_bandwidth_hz": 25000, "noise_figure_db": 6.0, "antenna_gain_dbi": 5.0,
+        "height_m": 20.0, "cable_loss_db": 1.0, "implementation_loss_db": 3.0, "required_snr_db": 8.0
+      },
+      "propagation": {"extra_loss_db": 10.0, "polarization_loss_db": 3.0},
+      "observation": {"dwell_s": 0.2, "independent_looks": 5},
+      "uncertainty_sigma_db": 8.0
+    }
+  ]
+}

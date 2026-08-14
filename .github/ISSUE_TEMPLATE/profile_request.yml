@@ -1,0 +1,51 @@
+name: Emitter or sensor profile
+description: Propose a new public-source catalogue profile or correct an existing one.
+title: "[Profile]: "
+labels: [data, provenance]
+body:
+  - type: input
+    id: equipment
+    attributes:
+      label: Equipment or emitter class
+      placeholder: Manufacturer and model, or a clearly defined generic class
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: Change type
+      options:
+        - New emitter profile
+        - New sensor profile
+        - Correction to an existing profile
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary sources
+      description: Link manufacturer datasheets, standards, regulatory filings, government publications, or public manuals.
+      placeholder: One URL per line, with the exact values each source supports
+    validations:
+      required: true
+  - type: textarea
+    id: published
+    attributes:
+      label: Published parameters
+      description: List only values directly supported by the sources.
+    validations:
+      required: true
+  - type: textarea
+    id: assumptions
+    attributes:
+      label: Required modelling assumptions
+      description: Identify bandwidth, activity, antenna, loss, detector, or EIRP values that would need to be inferred.
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Source policy
+      options:
+        - label: The proposal uses public, lawfully accessible sources and clearly separates published values from assumptions.
+          required: true
+        - label: The proposal contains no classified, leaked, personal, access-controlled, or operational deployment information.
+          required: true

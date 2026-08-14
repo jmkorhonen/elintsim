@@ -1,0 +1,310 @@
+{
+  "schema_version": "0.1",
+  "scope": "Public receiver specifications and explicitly labelled educational sensor models",
+  "notes": [
+    "Commercial product specifications describe receiver hardware, not classified military system performance.",
+    "Antenna gain, installation height, required SNR and implementation loss are scenario assumptions unless a source explicitly supports them.",
+    "Historical system sensitivities are generally not public; those profiles are intentionally low-confidence modelling baselines."
+  ],
+  "profiles": [
+    {
+      "id": "soviet_r381t1_taran",
+      "label": "R-381T1 Taran intercept station (Soviet-era model)",
+      "era": "Cold War / Soviet",
+      "class": "mobile_comint_station",
+      "frequency_ranges_mhz": [[1.5, 30.0], [100.0, 400.0], [300.0, 1000.0]],
+      "published_specs": {
+        "system_composition": "Two R-381T1 intercept stations in a complete R-381T complex",
+        "reported_system_ground_range_km": 40,
+        "reported_system_air_target_range_km": 100
+      },
+      "model_defaults": {
+        "maximum_analysis_bandwidth_hz": 1000000,
+        "noise_figure_db": 12.0,
+        "antenna_gain_dbi": 4.0,
+        "height_m": 6.0,
+        "cable_loss_db": 2.0,
+        "implementation_loss_db": 5.0,
+        "required_snr_db": 10.0,
+        "dwell_s": 0.3,
+        "independent_looks": 1,
+        "sensor_count": 2
+      },
+      "modelling_notes": [
+        "Frequency coverage and broad role are public; receiver sensitivity, antenna gain and processing losses are not.",
+        "The 40/100 km figures are contextual system-range claims and are not used as hard detection limits.",
+        "All link-budget defaults are conservative educational assumptions, not measured R-381T performance."
+      ],
+      "sources": [
+        {
+          "title": "ICDS: Russia's Electronic Warfare to 2025, Figure 6",
+          "url": "../ICDS_Report_Russias_Electronic_Warfare_to_2025.pdf#page=26",
+          "supports": "Taran COMINT role and HF/VHF/UHF station composition"
+        },
+        {
+          "title": "InformNapalm: R-381T Taran in the Donbas",
+          "url": "https://informnapalm.org/en/russian-complex-taran-debaltsevo-battles/",
+          "supports": "Reported 1.5-1000 MHz aggregate coverage and 40/100 km range claims"
+        }
+      ],
+      "confidence": "low_for_link_budget; medium_for_frequency_coverage"
+    },
+    {
+      "id": "soviet_r381t2_taran",
+      "label": "R-381T2 Taran VHF DF station (Soviet-era model)",
+      "era": "Cold War / Soviet",
+      "class": "mobile_comint_direction_finder",
+      "frequency_ranges_mhz": [[30.0, 100.0]],
+      "published_specs": {
+        "system_composition": "Four R-381T2 direction-finding stations in a complete R-381T complex",
+        "reported_system_ground_range_km": 40
+      },
+      "model_defaults": {
+        "maximum_analysis_bandwidth_hz": 250000,
+        "noise_figure_db": 10.0,
+        "antenna_gain_dbi": 5.0,
+        "height_m": 6.0,
+        "cable_loss_db": 2.0,
+        "implementation_loss_db": 5.0,
+        "required_snr_db": 10.0,
+        "dwell_s": 0.3,
+        "independent_looks": 1,
+        "sensor_count": 4
+      },
+      "modelling_notes": [
+        "The four-node default represents the published full-system composition, not four independent co-located receivers.",
+        "The dashboard can illustrate idealized AOA/TDOA geometry, but it does not reproduce Taran-specific bearing accuracy or processing.",
+        "Sensitivity and antenna parameters are assumptions because public technical specifications are incomplete."
+      ],
+      "sources": [
+        {
+          "title": "ICDS: Russia's Electronic Warfare to 2025, Figure 6",
+          "url": "../ICDS_Report_Russias_Electronic_Warfare_to_2025.pdf#page=26",
+          "supports": "Taran COMINT role and HF/VHF/UHF operation"
+        },
+        {
+          "title": "InformNapalm: R-381T Taran in the Donbas",
+          "url": "https://informnapalm.org/en/russian-complex-taran-debaltsevo-battles/",
+          "supports": "R-381T2 30-100 MHz role and reported system range"
+        }
+      ],
+      "confidence": "low_for_link_budget; medium_for_frequency_coverage"
+    },
+    {
+      "id": "rs_pr200_portable",
+      "label": "R&S PR200-class portable monitoring receiver",
+      "era": "Modern published hardware",
+      "class": "portable_monitoring_receiver",
+      "frequency_ranges_mhz": [[0.008, 8000.0]],
+      "published_specs": {
+        "maximum_realtime_bandwidth_hz": 40000000,
+        "maximum_panorama_scan_hz_per_s": 60000000000
+      },
+      "model_defaults": {
+        "maximum_analysis_bandwidth_hz": 40000000,
+        "noise_figure_db": 10.0,
+        "antenna_gain_dbi": 2.0,
+        "height_m": 2.0,
+        "cable_loss_db": 0.5,
+        "implementation_loss_db": 3.0,
+        "required_snr_db": 8.0,
+        "dwell_s": 0.05,
+        "independent_looks": 5,
+        "sensor_count": 1
+      },
+      "modelling_notes": [
+        "Frequency range and real-time bandwidth are manufacturer specifications.",
+        "Noise figure and antenna parameters are modelling assumptions because they depend on options and operating mode.",
+        "Direction finding requires a suitable external antenna; selecting this profile does not imply geolocation by one receiver."
+      ],
+      "sources": [
+        {
+          "title": "Rohde & Schwarz PR200 product page",
+          "url": "https://www.rohde-schwarz.com/us/products/aerospace-defense-security/handheld/rs-pr200-portable-monitoring-receiver_63493-594881.html",
+          "supports": "8 kHz-8 GHz frequency range and 40 MHz real-time bandwidth"
+        },
+        {
+          "title": "R&S PR200 product brochure, version 11",
+          "url": "https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/pdm/cl_brochures_and_datasheets/product_brochure/5216_4540_12/PR200_bro_en_5216-4540-12_v1100.pdf",
+          "supports": "Monitoring, direction-finding and scan-mode specifications"
+        }
+      ],
+      "confidence": "high_for_published_envelope; medium_for_model_defaults"
+    },
+    {
+      "id": "crfs_rfeye_array150",
+      "label": "CRFS RFeye Array 150-class DF node",
+      "era": "Modern published hardware",
+      "class": "wideband_df_and_geolocation_node",
+      "frequency_ranges_mhz": [[0.009, 18000.0]],
+      "published_specs": {
+        "maximum_realtime_bandwidth_hz": 100000000,
+        "aoa_frequency_range_mhz": [500.0, 18000.0],
+        "tdoa_frequency_range_mhz": [0.009, 18000.0],
+        "sampling_bits": 16,
+        "sampling_rate_sps": 125000000,
+        "noise_figure_by_band_db": [
+          {"minimum_mhz": 0.009, "maximum_mhz": 83.0, "value_db": 11.0},
+          {"minimum_mhz": 83.0, "maximum_mhz": 1000.0, "value_db": 9.0},
+          {"minimum_mhz": 1000.0, "maximum_mhz": 2900.0, "value_db": 8.0},
+          {"minimum_mhz": 2900.0, "maximum_mhz": 5900.0, "value_db": 7.0},
+          {"minimum_mhz": 5900.0, "maximum_mhz": 10000.0, "value_db": 9.5},
+          {"minimum_mhz": 10000.0, "maximum_mhz": 15000.0, "value_db": 12.0},
+          {"minimum_mhz": 15000.0, "maximum_mhz": 16000.0, "value_db": 13.0},
+          {"minimum_mhz": 16000.0, "maximum_mhz": 17000.0, "value_db": 18.0},
+          {"minimum_mhz": 17000.0, "maximum_mhz": 18000.0, "value_db": 21.0}
+        ]
+      },
+      "model_defaults": {
+        "maximum_analysis_bandwidth_hz": 100000000,
+        "noise_figure_db": 9.0,
+        "antenna_gain_dbi": 5.0,
+        "height_m": 15.0,
+        "cable_loss_db": 0.5,
+        "implementation_loss_db": 3.0,
+        "required_snr_db": 8.0,
+        "dwell_s": 0.02,
+        "independent_looks": 10,
+        "sensor_count": 3
+      },
+      "modelling_notes": [
+        "Frequency coverage, bandwidth and frequency-dependent noise figures are copied from the manufacturer datasheet.",
+        "The calculator chooses the published noise figure for the emitter frequency when this profile is selected.",
+        "A three-node default is a generic TDOA deployment assumption; dashboard timing error remains user-supplied rather than a manufacturer claim."
+      ],
+      "sources": [
+        {
+          "title": "CRFS RFeye Array 150 datasheet",
+          "url": "https://www.crfs.com/hubfs/Data%20Sheets%202023/2023%20Datasheet%20PDFs/RFeye%20Array%20150%20CR-001165-DS-13a.pdf",
+          "supports": "Frequency coverage, AOA/TDOA bands, noise figures, 100 MHz bandwidth and sampling"
+        },
+        {
+          "title": "CRFS advanced geolocation overview",
+          "url": "https://pages.crfs.com/hubfs/whitepapers/Advanced_Geolocation_Capabilities_white_paper.pdf?hsLang=en",
+          "supports": "Public descriptions of AOA, TDOA and POA deployment considerations"
+        }
+      ],
+      "confidence": "high_for_receiver_specs; medium_for_deployment_defaults"
+    },
+    {
+      "id": "thinkrf_r5550_427",
+      "label": "thinkRF R5550-427-class remote receiver",
+      "era": "Modern published hardware",
+      "class": "networked_realtime_spectrum_receiver",
+      "frequency_ranges_mhz": [[0.009, 27000.0]],
+      "published_specs": {
+        "maximum_realtime_bandwidth_hz": 100000000,
+        "maximum_sweep_hz_per_s": 28000000000,
+        "displayed_average_noise_level_dbm_per_hz": [-162.0, -148.0],
+        "dynamic_range_db": 100.0
+      },
+      "model_defaults": {
+        "maximum_analysis_bandwidth_hz": 100000000,
+        "noise_figure_db": 16.0,
+        "antenna_gain_dbi": 6.0,
+        "height_m": 12.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 4.0,
+        "required_snr_db": 8.0,
+        "dwell_s": 0.02,
+        "independent_looks": 10,
+        "sensor_count": 2
+      },
+      "modelling_notes": [
+        "Frequency range, bandwidth, sweep speed and DANL are published manufacturer values.",
+        "The 16 dB default noise figure is a representative conversion from DANL using NF = DANL + 174 dB; the datasheet value varies substantially with frequency.",
+        "Antenna, installation and multi-node deployment values are assumptions."
+      ],
+      "sources": [
+        {
+          "title": "thinkRF R5550 product page",
+          "url": "https://thinkrf.com/products/real-time-spectrum-analyzers/r5550-real-time-spectrum-analyzer/",
+          "supports": "9 kHz-27 GHz options, 100 MHz real-time bandwidth, sweep rate and networking"
+        },
+        {
+          "title": "thinkRF support: deriving noise figure from DANL",
+          "url": "https://support.thinkrf.com/support/solutions/articles/36000242487-what-is-the-noise-figure-for-r5500-r5550-",
+          "supports": "NF = 174 + DANL conversion"
+        }
+      ],
+      "confidence": "high_for_receiver_envelope; medium_to_low_for_link_budget_defaults"
+    },
+    {
+      "id": "modern_tactical_wideband_inferred",
+      "label": "Inferred modern tactical wideband sensor",
+      "era": "Modern inferred model",
+      "class": "tactical_sigint_elint_receiver",
+      "frequency_ranges_mhz": [[0.009, 18000.0]],
+      "published_specs": {
+        "technology_baseline": "Public RFeye Node 100-18 receiver envelope",
+        "maximum_realtime_bandwidth_hz": 100000000
+      },
+      "model_defaults": {
+        "maximum_analysis_bandwidth_hz": 100000000,
+        "noise_figure_db": 9.0,
+        "antenna_gain_dbi": 6.0,
+        "height_m": 10.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 4.0,
+        "required_snr_db": 8.0,
+        "dwell_s": 0.02,
+        "independent_looks": 10,
+        "sensor_count": 2
+      },
+      "modelling_notes": [
+        "This is not a named military system and does not claim classified performance.",
+        "It uses publicly sold wideband receiver technology as a plausible hardware floor, then adds explicit deployment and processing assumptions.",
+        "Frequency-dependent front-end performance should be explored in Advanced settings."
+      ],
+      "sources": [
+        {
+          "title": "CRFS RFeye Node 100-18 datasheet",
+          "url": "https://pages.crfs.com/hubfs/datasheets/node-100-18-datasheet.pdf",
+          "supports": "9 kHz-18 GHz range, 100 MHz bandwidth and published noise figures"
+        },
+        {
+          "title": "CRFS spectrum-monitoring receiver parameters",
+          "url": "https://pages.crfs.com/hubfs/whitepapers/Key%20Radio%20Parameters%20for%20Spectrum%20Monitoring%20Receivers.pdf?hsLang=en",
+          "supports": "Public receiver architecture and sensitivity trade-offs"
+        }
+      ],
+      "confidence": "medium_as_a_transparent_inference"
+    },
+    {
+      "id": "modern_airborne_esm_inferred",
+      "label": "Inferred modern airborne ESM receiver",
+      "era": "Modern inferred model",
+      "class": "airborne_elint_receiver",
+      "frequency_ranges_mhz": [[0.009, 18000.0]],
+      "published_specs": {
+        "technology_baseline": "Public lightweight RFeye Node 100-18 receiver envelope",
+        "maximum_realtime_bandwidth_hz": 100000000
+      },
+      "model_defaults": {
+        "maximum_analysis_bandwidth_hz": 100000000,
+        "noise_figure_db": 10.0,
+        "antenna_gain_dbi": 8.0,
+        "height_m": 3000.0,
+        "cable_loss_db": 1.0,
+        "implementation_loss_db": 5.0,
+        "required_snr_db": 10.0,
+        "dwell_s": 0.01,
+        "independent_looks": 20,
+        "sensor_count": 1
+      },
+      "modelling_notes": [
+        "This is an educational airborne installation model, not a profile of a particular military platform.",
+        "The receiver envelope is public; altitude, antenna gain, processing loss and detection threshold are assumptions.",
+        "Airframe masking, polarization, look angle, scan strategy and instantaneous field of view remain scenario variables."
+      ],
+      "sources": [
+        {
+          "title": "CRFS RFeye lightweight Node 100-18-LW",
+          "url": "https://www.crfs.com/hardware/rf-sensors/rfeye-node-100-18-lw",
+          "supports": "Public lightweight 9 kHz-18 GHz, 100 MHz receiver envelope"
+        }
+      ],
+      "confidence": "medium_to_low_as_a_transparent_inference"
+    }
+  ]
+}
